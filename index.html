@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>巨港青商官網改版雛型</title>
+<meta name="description" content="高雄市巨港國際青年商會（JCI The Port）官方網站改版雛型，供會內討論。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+:root{--y:#ffd056;--k:#14304f;--b:#1769b5;--f:#1769b5;--ft:#fff;--fa:#ffd056;--sky:#cfe3f6;--mist:#f1f7fd;--line:#d3dfeb;--mute:#4f6479;--d:"Chiron GoRound TC","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px}
+body{margin:0;background:#fff;color:var(--k);color-scheme:light;font:clamp(17px,.5vw + 9.5px,22px)/1.8 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--d);font-weight:900;line-height:1.25;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,4.2vw,92px)}h2{font-size:clamp(29px,2.9vw,62px)}h3{font-size:clamp(22px,1.4vw,32px)}
+p{margin:0;max-width:38em}ul,ol{margin:0;padding:0;list-style:none}img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-underline-offset:4px}:focus-visible{outline:3px solid var(--b);outline-offset:3px}
+[hidden]{display:none!important}.w{max-width:2600px;margin:auto;padding-inline:max(20px,3.5vw)}.sec{padding-block:clamp(56px,8vw,104px)}
+.nb{display:inline-block}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:8px 26px;border-radius:6px;font-weight:700;text-decoration:none;background:var(--k);color:#fff}
+.btn:hover{background:var(--b);color:#fff}.btn.yel{background:var(--y);color:var(--k)}.btn.yel:hover{background:#fff}.btn.out{background:none;color:inherit;box-shadow:inset 0 0 0 2px}.btn.out:hover{background:var(--k);color:#fff}
+.more{font-weight:700;display:inline-block;padding-block:9px}.more:hover{color:var(--b)}
+.rope{height:26px;background:var(--f) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='26'%3E%3Cpath d='M4 23C2 12 12 3 24 3c2 10-8 20-20 20z' fill='%23ffd056'/%3E%3Cpath d='M32 23C30 12 40 3 52 3c2 10-8 20-20 20z' fill='%2393c8f3'/%3E%3C/svg%3E") repeat-x center}
+.ph{background:var(--sky)}.ph .w{padding-block:clamp(40px,6vw,76px)}.ph p{margin-top:16px;font-size:1.06em}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.demo{background:var(--k);color:#fff;font-size:14px;text-align:center;padding:5px 16px}
+header.top{position:sticky;top:0;z-index:9;background:#fff;border-bottom:1px solid var(--line)}
+header.top .w{display:flex;align-items:center;gap:20px;min-height:72px}
+.logo{display:flex;align-items:center;gap:11px;text-decoration:none;margin-right:auto;font-family:var(--d);font-weight:900;font-size:21px;line-height:1.2}
+.logo img{height:52px;width:auto}.logo small{display:block;font:500 13px/1.3 "Noto Sans TC",sans-serif;color:var(--mute)}
+#nav{display:flex;align-items:center;gap:4px}#nav a{text-decoration:none;font-weight:500;font-size:1em;padding:9px 12px;border-radius:6px}
+#nav a:not(.btn):hover{background:var(--mist)}#nav a[aria-current]:not(.btn){box-shadow:inset 0 -3px var(--b);border-radius:0}#nav .btn{font-weight:700;padding:8px 20px;min-height:46px;margin-left:8px;color:var(--k)}#nav .btn:hover{background:var(--k);color:#fff}
+#menu{display:none;border:0;background:none;font:inherit;font-weight:700;color:inherit;min-height:46px;padding:0 4px;gap:9px;align-items:center;cursor:pointer}
+@media(max-width:940px){#menu{display:flex}#nav{display:none;position:absolute;inset:100% 0 auto;background:#fff;border-bottom:1px solid var(--line);padding:8px 20px 20px;flex-direction:column;align-items:stretch;gap:0}#nav.open{display:flex}#nav a{padding:13px 4px;font-size:1.06em;border-bottom:1px solid var(--line);border-radius:0}#nav .btn{margin:16px 0 0;border:0;border-radius:6px}#nav a[aria-current]:not(.btn){box-shadow:none;color:var(--b);font-weight:700}header.top .w{min-height:66px}.logo img{height:46px}}
+</style>
+<div class="demo">改版雛型，供會內討論，尚未正式上線</div>
+<header class="top"><div class="w">
+<a class="logo" href="#home"><img src="img/crest.png" alt="巨港青商會徽" width="420" height="560"><span>巨港青商<small>JCI The Port</small></span></a>
+<button id="menu" type="button" aria-expanded="false" aria-controls="nav"><svg width="24" height="18" viewBox="0 0 24 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M2 2h20M2 9h20M2 16h20"/></svg>選單</button>
+<nav id="nav" aria-label="主選單"><a href="#about">認識巨港</a><a href="#events">活動消息</a><a href="#magazine">巨港月刊</a><a href="#team">年度團隊</a><a href="#documents">會務文件</a><a class="btn yel" href="#join">加入巨港</a></nav>
+</div></header>
+
+<main>
+<section data-view="home" data-title="首頁">
+<style>
+.hero{position:relative;background:linear-gradient(#bdd1ea,#c9daee);overflow:hidden}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.hero .w{position:relative;min-height:min(60vw,max(640px,100svh - 118px));padding-block:clamp(40px,4vw,64px);display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:0 clamp(24px,5vw,90px);align-items:start}
+.hero h1{font-size:clamp(40px,4.9vw,124px);line-height:1.18}.hero p{font-size:1.1em;font-weight:500;max-width:21em}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+@media(max-width:940px){.hero p{margin-top:16px}.hero .w{display:block;min-height:0;padding-bottom:0}.hero>img{position:relative;height:auto;width:150%;max-width:none;margin:-54px 0 0 -25%;-webkit-mask:linear-gradient(transparent,#000 22%);mask:linear-gradient(transparent,#000 22%)}.hero{display:flex;flex-direction:column-reverse}.hero .w{width:100%;margin:0;z-index:1}}
+.next{background:var(--f);color:var(--ft)}.next .ev{border-color:currentColor}.next .ev li{border-color:color-mix(in srgb,currentColor 32%,transparent)}.next .big,.next .more:hover{color:var(--fa)}.next .btn{background:#fff;color:var(--k)}.next .btn:hover{background:var(--y)}.next .aw h3{border-color:color-mix(in srgb,currentColor 50%,transparent)}.next .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(32px,6vw,88px);align-items:start}
+.big{font:900 clamp(92px,12vw,290px)/1.12 var(--d);letter-spacing:-.03em;margin:0 0 14px}.next h3{font-size:clamp(23px,1.9vw,42px);line-height:1.4}.next dl{margin:16px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 18px}dt{font-weight:700}dd{margin:0}
+.ev{border-top:2px solid var(--k)}.ev li{display:grid;grid-template-columns:82px minmax(0,1fr);gap:4px 18px;padding:15px 0;border-bottom:1px solid #14304f33}.ev time{font:900 25px/1.35 var(--d)}.ev b{display:block;font-size:1.06em;line-height:1.5}.ev span{font-size:.9em;display:block;line-height:1.6}
+@media(max-width:760px){.next .w{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="hero"><img src="img/anchor.jpg" width="1226" height="920" alt="巨港青商會友身著西裝，在金色船錨前一字排開合影">
+<div class="w"><h1><span class="nb">一樣的青商，</span><br><span class="nb">不一樣的巨港。</span></h1><div><p>1976 年在高雄成立的青年社團。我們一起上課、辦活動、交朋友，為這座城市做事。</p><div class="acts"><a class="btn" href="#join">加入巨港</a><a class="btn out" href="#events">看近期活動</a></div></div></div></div>
+<div class="rope" aria-hidden="true"></div>
+
+<div class="next sec"><div class="w"><div id="feat"><h2>下一場大事</h2><p class="big">1/30</p><h3><span class="nb">115、116 年度理事長交接</span><span class="nb">暨理監事宣誓就職典禮</span></h3><dl><dt>時間</dt><dd>2027 年 1 月 30 日（六）09:00–14:30</dd><dt>地點</dt><dd>臻愛會館小樽日本料理，高雄市橋頭區成功北路 520 號</dd></dl></div>
+<div><h2 style="margin-bottom:22px">近期活動</h2><ul class="ev" id="evHome"></ul><a class="more" href="#events" style="margin-top:12px">看全部活動</a></div></div></div>
+
+<style>
+.do{display:grid;gap:clamp(48px,7vw,88px)}.row{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}.row:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}.row:nth-child(even) img{order:2}.row img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:6px}.row h3{font-size:clamp(25px,2.8vw,34px);margin-bottom:12px}
+@media(max-width:760px){.row,.row:nth-child(even){grid-template-columns:minmax(0,1fr)}.row:nth-child(even) img{order:0}}
+</style>
+<div class="sec"><div class="w"><h2 style="margin-bottom:clamp(32px,5vw,56px)">在巨港，你會做這三件事</h2><div class="do">
+<div class="row"><img src="img/team.jpg" width="1216" height="949" loading="lazy" alt="會友坐在階梯上，彼此用手比出愛心合影"><div><h3>訓練自己</h3><p>練演講、打辯論、學開會。奧瑞岡辯論、金口獎演講與會議規範，是青商人口中的「青商三寶」。1 月 29 日就有一場會議規範講習會。</p></div></div>
+<div class="row"><img src="img/disaster.jpg" width="689" height="445" loading="lazy" alt="愛發芽之防災大冒險活動海報，兩個戴安全帽的孩子"><div><h3>服務人群</h3><p>走進社區辦活動。2025 年 7 月，我們和又新獅子會、樹德科技大學在科工館合辦「愛發芽防災大冒險」，讓孩子邊玩邊學防災。</p></div></div>
+<div class="row"><img src="img/exchange.jpg" width="689" height="454" loading="lazy" alt="會友在左營高鐵站拉起 JCI Gifu 與 JCI The Port 布條，迎接戴花圈的日本岐阜會友"><div><h3>結交世界的朋友</h3><p>日本宮崎、岐阜，韓國蘆原，香港晉峰，都是巨港的姊妹會。我們互相拜訪，也一起參加青商的亞太大會。</p></div></div>
+</div></div></div>
+
+<style>
+.mag{background:var(--mist)}.hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 32px;margin-bottom:32px}.hd p{margin-top:10px}
+.cov{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2.4vw,30px)}.cov a{text-decoration:none;font-weight:700}.cov img{width:100%;height:auto;margin-bottom:10px;box-shadow:0 8px 20px #1b2b4038}.cov a:hover{color:var(--b)}.cov span{display:block;font-size:.9em;font-weight:400;line-height:1.55;color:var(--mute)}
+@media(max-width:700px){.cov{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:26px}}
+.news{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:32px clamp(24px,4vw,56px)}.news a{text-decoration:none;display:block}.news img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:6px;margin-bottom:14px}.news time{font-size:.9em;color:var(--mute)}.news a:hover h3{color:var(--b)}.news p{margin-top:8px}.news .side{display:grid;gap:28px;align-content:start}
+@media(max-width:760px){.news{grid-template-columns:minmax(0,1fr)}}
+.cta{background:var(--sky)}.cta .w{display:flex;flex-wrap:wrap;gap:28px 48px;align-items:center;justify-content:space-between}.cta p{margin-top:12px}.cta .acts{margin:0}.cta .btn.yel:hover{background:var(--k);color:#fff}
+</style>
+<div class="mag sec"><div class="w mw"><div class="hd"><div><h2>每月一本，連續五十年</h2><p>《巨港月刊》從創會出版至今，記下每個月的活動、文章與會友近況。</p></div><a class="more" href="#magazine">看所有月刊</a></div><div class="cov" data-covers></div></div></div>
+
+<div class="sec"><div class="w"><div class="hd"><h2>最新消息</h2><a class="more" href="#events">看所有消息</a></div><div class="news">
+<a href="https://www.jcitheport.org.tw/blog/114-115年度交接典禮圓滿落幕" target="_blank" rel="noopener"><img src="img/ceremony.jpg" width="689" height="465" loading="lazy" alt="114、115 年度交接典禮全體大合照"><time>2026 年 1 月 31 日</time><h3>114、115 年度交接典禮圓滿落幕</h3><p>在會友與嘉賓見證下，完成理事長與特友會主席交接。新年度主題是「巨港攜手啟航，訓練服務輝煌」。</p></a>
+<div class="side"><a href="https://www.jcitheport.org.tw/blog/跨越海洋的心划向未來的情" target="_blank" rel="noopener"><time>2025 年 5 月 30 日至 6 月 2 日</time><h3>跨越海洋的心，划向未來的情</h3><p>岐阜與晉峰的朋友來訪高雄，四天走過三鳳宮、愛河龍舟與駁二。</p></a><a href="https://www.jcitheport.org.tw/blog/2025巨港春季旅遊" target="_blank" rel="noopener"><img src="img/trip.jpg" width="689" height="450" loading="lazy" alt="2025 春旅活動主視覺"><time>2025 年春季</time><h3>巨港春季旅遊</h3><p>大人小孩一起搭遊覽車，從高雄玩到東港、恆春。</p></a></div>
+</div></div></div>
+<div class="cta sec"><div class="w"><div><h2><span class="nb">先來坐坐，</span><span class="nb">再決定要不要加入</span></h2><p>想參加活動或多了解巨港，用 LINE 跟我們聯絡。</p></div><div class="acts"><a class="btn yel" href="https://lin.ee/41OTQEF" target="_blank" rel="noopener">用 LINE 聯絡我們</a><a class="btn out" href="#join">看入會方式</a></div></div></div>
+</section>
+
+<section data-view="about" data-title="認識巨港" hidden>
+<style>
+.intro{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:clamp(32px,7vw,110px);align-items:center}.intro p+p{margin-top:18px}.intro img{width:100%;height:auto}@media(max-width:760px){.intro{grid-template-columns:minmax(0,1fr)}.intro img{width:200px;order:-1}}
+.tl{position:relative;padding-left:58px;display:grid;gap:30px;max-width:820px}.tl::before{content:"";position:absolute;left:0;top:0;bottom:0;width:26px;border-radius:13px;background:var(--f) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='56'%3E%3Cpath d='M3 24C2 12 12 4 23 4c1 11-8 20-20 20z' fill='%23ffd056'/%3E%3Cpath d='M3 52C2 40 12 32 23 32c1 11-8 20-20 20z' fill='%2393c8f3'/%3E%3C/svg%3E") repeat-y}
+.tl li{display:grid;grid-template-columns:100px minmax(0,1fr);gap:0 20px}.tl b{font:900 30px/1.3 var(--d)}@media(max-width:560px){.tl li{grid-template-columns:minmax(0,1fr)}}
+.sis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 28px}.sis li{border-top:3px solid var(--k);padding:14px 0 22px}.sis b{font:900 25px/1.4 var(--d);display:block}.sis span{color:var(--mute);font-size:.95em;display:block}@media(max-width:760px){.sis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.aw{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:32px 48px}.aw h3{border-bottom:3px solid var(--k);padding-bottom:10px;margin-bottom:12px}.aw .two{columns:2;column-gap:28px}.aw li{break-inside:avoid;padding:3px 0}@media(max-width:860px){.aw{grid-template-columns:minmax(0,1fr)}}@media(max-width:400px){.aw .two{columns:1}}
+.pres{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:0 22px}.pres li{display:flex;gap:14px;padding:8px 0;border-bottom:1px solid var(--line)}.pres span{color:var(--mute);width:3.6em;flex:none;font-size:.9em;line-height:30px}
+</style>
+<div class="ph"><div class="w"><h1>認識巨港</h1><p>今日青商，明日領袖。</p></div></div><div class="rope" aria-hidden="true"></div>
+<div class="sec"><div class="w intro"><div><h2 style="margin-bottom:20px"><span class="nb">錨與塔，</span><span class="nb">港都的青年社團</span></h2><p>巨港國際青年商會成立於 1976 年 2 月 22 日下午 2 時 22 分，是全國第 52 個青商分會，創會會長為張文雄。</p><p>會徽取海港之錨與港都之塔，象徵堅忍不拔、照耀人群。我們相信「訓練自己、服務人群」，也把友誼、服務、訓練一屆一屆傳下來。</p><p>國際青年商會（JCI）成立於 1915 年，在超過 120 個國家和地區設有分會。加入巨港，也就加入了這個網絡。</p></div><img src="img/crest.png" width="420" height="560" alt="巨港會徽：黑色盾牌、黃紅相間纜繩、中央為塔與錨，下方黃色緞帶寫著 The Port Junior Chamber Since 1976"></div></div>
+<div class="mag sec"><div class="w"><h2 style="margin-bottom:36px">一條纜繩，牽了五十年</h2><ol class="tl" id="tl"></ol></div></div>
+<div class="sec"><div class="w"><h2 style="margin-bottom:32px">姊妹會</h2><ul class="sis"><li><b>宮崎青商</b><span>日本</span><span>1981 年締結</span></li><li><b>蘆原青商</b><span>韓國</span><span>1986 年締結</span></li><li><b>岐阜青商</b><span>日本</span><span>1993 年締結</span></li><li><b>晉峰青商</b><span>香港</span><span>2016 年締結</span></li></ul><p style="margin-top:20px"><b>大首巨：</b>台中大墩、台北首府與高雄巨港，三會自 1978 年起結盟。</p><p><b>友好會：</b>高雄大崗山、台南成功、台南新營、台南鳳凰城、台南女青商。</p></div></div>
+<div class="next sec"><div class="w" style="display:block"><h2 style="margin-bottom:32px">歷年獲獎</h2><div class="aw"><div><h3>總會</h3><ul class="two"><li>最優秀分會獎</li><li>最優秀分會長獎</li><li>最優秀新分會獎</li><li>最優秀會刊出版獎</li><li>最優秀青年活動獎</li><li>最優秀國際事務獎</li><li>最優秀公共關係獎</li><li>最優秀社區發展獎</li><li>最優秀才能發展獎</li></ul></div><div><h3>亞太大會</h3><ul><li>最優秀分會刊物獎</li><li>最優秀財源開發獎</li><li>最優秀才能發展獎</li><li>最優秀爭取民間參與活動獎</li></ul></div><div><h3>世界大會</h3><ul><li>最優秀地方分會刊物獎</li><li>最優秀環境改善獎</li></ul></div></div></div></div>
+<div class="sec"><div class="w"><h2 style="margin-bottom:28px">歷屆理事長</h2><ol class="pres" id="pres"></ol></div></div>
+</section>
+
+<section data-view="events" data-title="活動消息" hidden>
+<style>
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 28px}.chips button{font:inherit;font-size:.95em;font-weight:500;min-height:44px;padding:0 20px;border:2px solid var(--k);border-radius:6px;background:#fff;color:var(--k);cursor:pointer}.chips button[aria-pressed=true]{background:var(--k);color:#fff}
+.full li{grid-template-columns:150px minmax(0,1fr) auto;padding:18px 0;border-color:var(--line)}.full .tag{align-self:center;font-weight:500}@media(max-width:600px){.full li{grid-template-columns:82px minmax(0,1fr)}.full .tag{grid-column:2}}
+.list li{border-top:1px solid var(--line)}.list a{display:grid;grid-template-columns:200px minmax(0,1fr);gap:4px 32px;padding:22px 0;text-decoration:none}.list a:hover h3{color:var(--b)}.list time{color:var(--mute);font-size:.95em}.list p{margin-top:6px}@media(max-width:700px){.list a{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="ph"><div class="w"><h1>活動消息</h1><p>課程、典禮、例會與友會聯誼，都在這裡。</p></div></div><div class="rope" aria-hidden="true"></div>
+<div class="sec"><div class="w"><h2>近期活動</h2><div class="chips" id="chips" role="group" aria-label="依類型篩選"></div><ul class="ev full" id="evAll" aria-live="polite"></ul><p style="margin-top:18px;font-size:.9em;color:var(--mute)">活動取自巨港青商 Google 行事曆，擷取日期 2026 年 12 月 30 日。正式版可自動同步。</p><a class="more" href="https://calendar.google.com/calendar/embed?src=jcitheport@gmail.com&ctz=Asia/Taipei" target="_blank" rel="noopener">開啟完整行事曆</a></div></div>
+<div class="mag sec"><div class="w"><h2 style="margin-bottom:28px">所有消息</h2><ul class="list" id="newsAll"></ul></div></div>
+</section>
+
+<section data-view="magazine" data-title="巨港月刊" hidden>
+<div class="ph"><div class="w"><h1>巨港月刊</h1><p>《巨港月刊》每月出版，至今連續發行五十年。點封面就能線上翻閱。</p></div></div><div class="rope" aria-hidden="true"></div>
+<div class="sec"><div class="w mw"><h2 style="margin-bottom:28px">2026 年</h2><div class="cov" data-covers></div><div class="acts" id="older" style="margin-top:36px"></div></div></div>
+<div class="next sec"><div class="w" style="display:block"><h2 style="margin-bottom:20px">歷年月刊</h2><div class="acts" id="years"></div></div></div>
+<div class="cta sec"><div class="w"><div><h2>想投稿或刊登廣告？</h2><p>月刊長期徵稿，也歡迎企業支持。</p></div><div class="acts"><a class="btn yel" href="https://www.jcitheport.org.tw/各項說明/巨港會刊徵稿" target="_blank" rel="noopener">看徵稿說明</a><a class="btn out" href="https://www.jcitheport.org.tw/各項辦法/收費辦法/會刊廣告收費辦法" target="_blank" rel="noopener">看廣告收費</a></div></div></div>
+</section>
+
+<section data-view="team" data-title="年度團隊" hidden>
+<style>
+.tp{width:100%;height:auto;max-height:640px;object-fit:cover;object-position:50% 72%}
+.lead{display:flex;flex-wrap:wrap;gap:20px clamp(40px,8vw,120px);margin-bottom:40px}.lead b{font:900 clamp(38px,5vw,60px)/1.2 var(--d);display:block}
+.ppl{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:0 28px}.ppl li,.com li{border-top:1px solid var(--k);padding:12px 0 20px}.ppl b,.com b{font:700 21px/1.45 var(--d);display:block}.ppl span{font-size:.95em;color:var(--mute)}
+.com{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}.com li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:baseline;padding:14px 0}@media(max-width:760px){.com{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="ph"><div class="w"><h1>2026 年度團隊</h1><p>巨港攜手啟航，訓練服務輝煌。</p></div></div><div class="rope" aria-hidden="true"></div>
+<div class="sec"><div class="w"><div class="lead"><div>第 51 屆理事長<b>陳學逸</b></div><div>輔導理事長<b>鄭家興</b></div></div><h2 style="margin-bottom:24px">理監事與幹部</h2><ul class="ppl" id="ppl"></ul><p style="font-size:.9em;color:var(--mute);margin-top:12px">2027 年度團隊將於 1 月 30 日交接後更新。</p></div></div>
+<img class="tp" src="img/team.jpg" width="1216" height="949" loading="lazy" alt="會友坐在階梯上比出愛心合影">
+<div class="mag sec"><div class="w"><h2 style="margin-bottom:28px">委員會主委</h2><ul class="com" id="com"></ul></div></div>
+</section>
+
+<section data-view="join" data-title="加入巨港" hidden>
+<style>
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px clamp(24px,4vw,56px);counter-reset:s}.steps li{counter-increment:s}.steps li::before{content:counter(s);font:900 64px/1.1 var(--d);display:block}.steps h3{margin:6px 0 10px;font-size:25px}@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+.fee li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 24px;align-items:baseline;border-top:1px solid var(--line);padding:18px 0}.fee b{font:900 clamp(27px,3.4vw,38px)/1.3 var(--d)}.fee h3{font-size:21px}.fee p{grid-column:1/-1;font-size:.95em;color:var(--mute)}
+.tbc{background:#fff2cc;padding:18px 22px;margin-top:20px;border-radius:6px;max-width:none}
+.ct{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 56px}.ct dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 22px;overflow-wrap:anywhere}@media(max-width:760px){.ct{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="ph"><div class="w"><h1>加入巨港</h1><p>先參加活動認識大家，再決定要不要入會。</p><div class="acts"><a class="btn" href="https://lin.ee/41OTQEF" target="_blank" rel="noopener">用 LINE 聯絡我們</a></div></div></div><div class="rope" aria-hidden="true"></div>
+<div class="sec"><div class="w"><h2 style="margin-bottom:28px">入會流程</h2><ol class="steps"><li><h3>來認識我們</h3><p>用 LINE、電話或 Facebook 聯絡，我們會告訴你最近適合參加的活動。</p></li><li><h3>成為見習會員</h3><p>繳交見習會費，跟著參加聚會與活動，熟悉巨港的運作和夥伴。</p></li><li><h3>宣誓入會</h3><p>完成見習後宣誓，成為基本會員，加入委員會一起籌辦活動。</p></li></ol><p class="tbc"><b>待會內確認：</b>現有網站沒有寫明入會年齡與見習期長度，請提供後補上。</p></div></div>
+<div class="mag sec"><div class="w"><h2 style="margin-bottom:24px">費用</h2><ul class="fee"><li><h3>見習會員</h3><b>NT$3,500</b><p>見習會費 1,400 元，三次餐費 2,100 元。</p></li><li><h3>基本會員，每年</h3><b>NT$17,700</b><p>常年會費 9,300 元，餐費 8,400 元。新會員依宣誓月份按比例計算，另收入會費 3,000 元與會館維護基金 5,000 元。</p></li><li><h3>學生基本會員，每年</h3><b>NT$9,700</b><p>18 至 25 歲的日間部學生。常年會費 1,300 元，餐費 8,400 元。</p></li></ul><p style="margin-top:14px;font-size:.9em;color:var(--mute)">金額取自現有網站的會費辦法，上線前請財務長確認 2027 年度是否調整。</p></div></div>
+<div class="sec"><div class="w ct"><div><h2 style="margin-bottom:20px">聯絡我們</h2><dl><dt>會館</dt><dd>801 高雄市前金區七賢二路 189 號 5 樓之 3</dd><dt>電話</dt><dd><a href="tel:+88672865662">07-286-5662</a></dd><dt>信箱</dt><dd><a href="mailto:jcitheport@gmail.com">jcitheport@gmail.com</a></dd></dl></div><div><h2 style="margin-bottom:20px">追蹤巨港</h2><div class="acts" style="margin:0"><a class="btn out" href="https://www.facebook.com/jcitheport" target="_blank" rel="noopener">Facebook</a><a class="btn out" href="https://www.instagram.com/jci_the_port/" target="_blank" rel="noopener">Instagram</a><a class="btn out" href="https://www.google.com/maps/search/?api=1&query=高雄市前金區七賢二路189號" target="_blank" rel="noopener">開啟地圖</a></div></div></div></div>
+</section>
+
+<section data-view="documents" data-title="會務文件" hidden>
+<style>.docs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px clamp(28px,5vw,72px)}.docs h2{font-size:26px;border-bottom:3px solid var(--k);padding-bottom:12px}.docs li a{display:block;padding:12px 0;border-bottom:1px solid var(--line);text-decoration:none}.docs li a:hover{color:var(--b);text-decoration:underline}@media(max-width:760px){.docs{grid-template-columns:minmax(0,1fr)}}</style>
+<div class="ph"><div class="w"><h1>會務文件</h1><p>章程、辦法與比賽規則，給會友查閱。</p></div></div><div class="rope" aria-hidden="true"></div>
+<div class="sec"><div class="w docs" id="docs"></div></div>
+</section>
+<style>
+@media(min-width:1000px){.fee{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(28px,4vw,72px)}.fee li{display:block;border-top:3px solid var(--k)}.ppl{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(min-width:1200px){.tl{max-width:none;padding:58px 0 0;grid-template-columns:repeat(8,minmax(0,1fr));gap:0 24px}.tl li{display:block}.tl::before{right:0;bottom:auto;width:auto;height:26px;background:var(--f) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='26'%3E%3Cpath d='M4 23C2 12 12 3 24 3c2 10-8 20-20 20z' fill='%23ffd056'/%3E%3Cpath d='M32 23C30 12 40 3 52 3c2 10-8 20-20 20z' fill='%2393c8f3'/%3E%3C/svg%3E") repeat-x}}
+@media(min-width:1400px){.row,.row:nth-child(even){grid-template-columns:repeat(2,minmax(0,1fr))}.intro{grid-template-columns:minmax(0,1fr) clamp(300px,20vw,420px)}.intro>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);column-gap:4vw}.intro h2{grid-row:1/span 3}.intro p{grid-column:2}.docs{grid-template-columns:repeat(4,minmax(0,1fr));gap:36px}
+.mw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3.1fr);gap:0 4vw;align-items:start}.mw .hd{display:block}.mw .cov{grid-column:2;grid-row:1/span 2}.mw #older{flex-direction:column;align-items:flex-start;margin-top:0!important}}
+</style>
+</main>
+
+<style>
+footer{background:var(--k);color:#fff}footer .w{padding-block:48px 40px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:28px 40px;align-items:start}footer img{width:84px;height:auto}footer b{font:900 21px/1.5 var(--d)}footer p{font-size:.95em}footer nav{display:flex;flex-wrap:wrap;gap:4px 22px}footer nav a{padding:8px 0}footer .c{grid-column:1/-1;border-top:1px solid #ffffff40;padding-top:18px;font-size:14px;max-width:none}@media(max-width:760px){footer .w{grid-template-columns:auto minmax(0,1fr)}footer nav{grid-column:1/-1}}
+</style>
+<footer><div class="w"><img src="img/crest.png" width="420" height="560" alt=""><div><b>社團法人高雄市巨港國際青年商會</b><p>801 高雄市前金區七賢二路 189 號 5 樓之 3</p><p><a href="tel:+88672865662">07-286-5662</a>　<a href="mailto:jcitheport@gmail.com">jcitheport@gmail.com</a></p></div><nav aria-label="社群"><a href="https://www.facebook.com/jcitheport" target="_blank" rel="noopener">Facebook</a><a href="https://www.instagram.com/jci_the_port/" target="_blank" rel="noopener">Instagram</a><a href="https://lin.ee/41OTQEF" target="_blank" rel="noopener">LINE</a><a href="https://www.youtube.com/watch?v=GwHe2Foo4hQ" target="_blank" rel="noopener">50 週年影片</a></nav><p class="c">© JCI The Port，創立於 1976 年</p></div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],B='https://www.jcitheport.org.tw/',ext='target="_blank" rel="noopener"';
+const EV=[
+['2027-01-02','16:30','澎湖青商交接典禮','澎澄飯店','友會'],
+['2027-01-05','19:00','獎勵培訓課程','','課程'],
+['2027-01-07','18:30','元月份常務理事會','','會議'],
+['2027-01-09','','2027 總會長交接典禮','圓山飯店','典禮'],
+['2027-01-14','19:30','元月份理事會','','會議'],
+['2027-01-16','15:30','大崗山青商交接典禮','享溫馨囍宴會館岡山館','友會'],
+['2027-01-17','16:30','柴山青商交接典禮','高雄圓山大飯店','友會'],
+['2027-01-19','19:00','獎勵培訓課程','','課程'],
+['2027-01-29','19:30','會議規範講習會','','課程'],
+['2027-01-30','09:00','115、116 年度理事長交接暨理監事宣誓就職典禮','臻愛會館小樽日本料理','典禮'],
+['2027-02-04','18:30','二月份常務理事會','','會議'],
+['2027-02-11','19:30','二月份理事會','','會議'],
+['2027-02-13','16:00','高雄青商交接典禮','晶綺盛宴台鋁館','友會'],
+['2027-02-17','18:00','特友會第一場餐敘','福客來中餐廳','會議'],
+['2027-02-20','16:30','南星青商交接典禮','漢來大飯店','友會']];
+const n=new Date(),today=[n.getFullYear(),String(n.getMonth()+1).padStart(2,'0'),String(n.getDate()).padStart(2,'0')].join('-');
+const md=d=>{const[,m,a]=d.split('-');return +m+'/'+ +a},wd=d=>{const[y,m,a]=d.split('-');return'週'+'日一二三四五六'[new Date(y,m-1,a).getDay()]};
+const up=EV.filter(e=>e[0]>=today);
+const evt=(e,t)=>`<li><time datetime="${e[0]}">${md(e[0])}</time><div><b>${e[2]}</b><span>${[wd(e[0])+' '+(e[1]||'全天'),e[3]].filter(Boolean).join('，')}</span></div>${t?`<span class="tag">${e[4]}</span>`:''}</li>`;
+const none='<li><time>—</time><div><b>目前沒有已公布的活動</b><span>可到 Facebook 看最新消息。</span></div></li>';
+$('#evHome').innerHTML=up.filter(e=>e[4]=='課程'||e[4]=='友會'||e[4]=='典禮').filter(e=>e[0]!='2027-01-30').slice(0,5).map(e=>evt(e)).join('')||none;
+if(today>'2027-01-30')$('#feat h2').textContent='剛落幕的大事';
+let pick='全部';const chips=()=>{$('#chips').innerHTML=['全部','課程','典禮','會議','友會'].map(c=>`<button type="button" id="c-${c}" aria-pressed="${c==pick}">${c}</button>`).join('');$('#evAll').innerHTML=up.filter(e=>pick=='全部'||e[4]==pick).map(e=>evt(e,1)).join('')||none};
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(b){pick=b.textContent;chips();document.getElementById('c-'+pick).focus()}});chips();
+
+const G='https://docs.google.com/presentation/d/',iss=[[7,'2026 大首巨會務合作研討會','1ok3nKWKRjMVt4d1YFE8YD_k8LPNSoMjZntE8HGtJG0g'],[6,'日本新瀉亞太大會','1lMZL19nv2OZaa38jn3wm3xByzeWx8kFMDVgwwVAMgVA'],[5,'參訪香港晉峰青商','1S3koi8h0tLO7tmcuQr1O7WFX4RNHR0uPG9SpeMVUQBI'],[4,'新春團拜','1-A7N5Nv6lAGEPz9Ax4ahQOOekptyUKKWBlXlOtFdGVg']];
+$$('[data-covers]').forEach(c=>c.innerHTML=iss.map(i=>`<a href="${G+i[2]}/present" ${ext}><img src="img/m${i[0]}.jpg" width="357" height="492" loading="lazy" alt="">2026 年 ${i[0]} 月號<span>${i[1]}</span></a>`).join(''));
+$('#older').innerHTML=[[3,'17J6rWrQHGxnFkMESdBBJ_D6utLA10eFJUXlk7JClUN8'],[2,'1EsGtb81soyGyPZONbuER-0oEpQzeCgGZRqFnvGTVEtI'],[1,'1KIobRt_AAiv9IYmOLvXrITiEBU8uQf-7c_jJGj75LLc']].map(i=>`<a class="btn out" href="${G+i[1]}/present" ${ext}>2026 年 ${i[0]} 月號</a>`).join('');
+$('#years').innerHTML=[2025,2024,2023,2022,2021].map(y=>`<a class="btn" href="${B}2026Magazine/${y}Magazine" ${ext}>${y} 年</a>`).join('');
+
+$('#tl').innerHTML=[[1976,'2 月 22 日下午 2 時 22 分創會，全國第 52 個青商分會。'],[1978,'與台中大墩、台北首府締結，合稱「大首巨」。'],[1981,'與日本宮崎青商締結，是第一個姊妹會。'],[1986,'與韓國蘆原青商締結姊妹會。'],[1993,'與日本岐阜青商締結姊妹會。'],[2015,'登記為「社團法人高雄市巨港國際青年商會」。'],[2016,'與香港晉峰青商締結姊妹會。'],[2026,'創會滿五十年。']].map(t=>`<li><b>${t[0]}</b><p>${t[1]}</p></li>`).join('');
+const P='張文雄 陳田圃 邱文龍 黃健一 陳富榮 林文豹 陳政弘 張照平 施森樹 蔡孟行 盧溪木 陳海明 吳鋒裕 詹昭聰 盧惠祥 李文華 李澤釗 鄭正國 蕭博名 錢國威 張隆發 許鴻英 王仁賢 吳盛逢 蔡熙仁 洪崇啟 黃柏翰 董貴富 林演璋 馬采鈴 許鑫峰 林恭言 魏慈霖 江宗澤 待補 粘舜棋 簡祐澤 黃章華 林廷 吳嘉益 姜文菁 李宗翰 陳鵬宇 陳政陽 郭泰呈 謝豐秝 柯文忠 張宏瑋 林涵鄉 鄭家興 陳學逸'.split(' ');
+$('#pres').innerHTML=P.map((p,i)=>`<li><span>第 ${i+1} 屆</span>${p}</li>`).join('');
+$('#ppl').innerHTML=['彭子昇 副理事長','黃于軒 副理事長','蘇子瑜 秘書長','沙祐弘 財務長','黃裕翔 法制顧問','林子堯 常務監事','葉冠廷 監事','蔡宜哲 監事','許立翰 理事','陳建宏 理事','黃柏昌 理事','張富凱 理事'].map(x=>x.split(' ')).map(x=>`<li><b>${x[0]}</b><span>${x[1]}</span></li>`).join('');
+$('#com').innerHTML=['才能發展 莊惟傑','經濟事務暨行政 曾柏澍','會員服務暨會員聯誼 張富淇','國際事務 陳晉揚','會刊編輯暨資訊記錄 胡家瑋','會員擴展 佘孟諺','公共關係 陳一誠','社區發展 李宏文','五十週年慶特別委員會 蘇子瑜','五十週年慶特刊 周鈺展'].map(x=>x.split(' ')).map(x=>`<li><span>${x[0]}</span><b>${x[1]}</b></li>`).join('');
+$('#newsAll').innerHTML=[['2026 年 1 月 31 日','114、115 年度交接典禮圓滿落幕','完成理事長與特友會主席交接。','blog/114-115年度交接典禮圓滿落幕'],['2025 年 7 月 19 日','愛發芽防災大冒險','與又新獅子會、樹德科技大學在科工館合辦親子防災活動。','blog/719-愛發芽防災大冒險'],['2025 年 5 月 30 日至 6 月 2 日','跨越海洋的心，划向未來的情','巨港、岐阜、晉峰三會在高雄交流的四天。','blog/跨越海洋的心划向未來的情'],['2025 年春季','巨港春季旅遊','從高雄一路玩到東港、恆春。','blog/2025巨港春季旅遊'],['2025 年','針對《中共統戰》嚴正聲明','針對 2025 年 3 月 26 日媒體報導的本會聲明。','blog/針對中共統戰嚴正聲明']].map(x=>`<li><a href="${B+x[3]}" ${ext}><time>${x[0]}</time><div><h3>${x[1]}</h3><p>${x[2]}</p></div></a></li>`).join('');
+const D=[['章程與會議',['組織章程 巨港章程細則/組織章程','施行細則 巨港章程細則/施行細則','理事會會議守則 各項辦法/理事會會議守則辦法','基本會員出席率辦法 各項辦法/基本會員出席率辦法','會務工作計畫綱領 各委員會/會務工作計畫綱領']],['青商三寶',['奧瑞岡式辯論比賽 青商三寶/奧瑞岡式辯論比賽','金口獎演講比賽 青商三寶/金口獎演講比賽','會議規範 青商三寶/會議規範']],['會費與場地',['會費 各項辦法/收費辦法/會費','會館會議室收費標準 各項辦法/收費辦法/會館會議室收費標準','會刊廣告收費辦法 各項辦法/收費辦法/會刊廣告收費辦法','公共關係拜訪費用分攤辦法 各項辦法/收費辦法/公共關係拜訪費用分攤辦法']],['會友服務與獎勵',['婚喪喜慶服務辦法 各項辦法/婚喪喜慶服務辦法','友誼之手傳遞辦法 各項辦法/友誼之手傳遞辦法','國際姊妹會出訪辦法 各項辦法/國際姊妹會出訪辦法','公共關係獎勵積分辦法 各項辦法/獎勵辦法/公共關係獎勵積分辦法','國際事務獎勵辦法 各項辦法/獎勵辦法/國際事務獎勵辦法','巨港文藝徵文與頒獎辦法 各項辦法/獎勵辦法/巨港文藝-徵文資格-評審及頒獎辦法']]];
+$('#docs').innerHTML=D.map(g=>`<div><h2>${g[0]}</h2><ul>${g[1].map(x=>x.split(' ')).map(x=>`<li><a href="${B+x[1]}" ${ext}>${x[0]}</a></li>`).join('')}</ul></div>`).join('');
+
+const nav=$('#nav'),menu=$('#menu'),open=o=>{nav.classList.toggle('open',o);menu.setAttribute('aria-expanded',o)};
+menu.addEventListener('click',()=>open(!nav.classList.contains('open')));
+document.addEventListener('keydown',e=>{if(e.key=='Escape'&&nav.classList.contains('open')){open(false);menu.focus()}});
+const show=()=>{const h=location.hash.slice(1),v=$$('[data-view]').some(s=>s.dataset.view==h)?h:'home';$$('[data-view]').forEach(s=>s.hidden=s.dataset.view!=v);$$('#nav a').forEach(a=>a.getAttribute('href')=='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));open(false);scrollTo(0,0)};
+addEventListener('hashchange',show);show();
+}
+</script>
+</body>
+</html>
