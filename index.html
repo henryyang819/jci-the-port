@@ -64,7 +64,7 @@ header.top .w{display:flex;align-items:center;gap:20px;min-height:72px}
 <div class="w"><h1><span class="nb">一樣的青商，</span><br><span class="nb">不一樣的巨港。</span></h1><div><p>1976 年在高雄成立的青年社團。我們一起上課、辦活動、交朋友，為這座城市做事。</p><div class="acts"><a class="btn" href="#join">加入巨港</a><a class="btn out" href="#events">看近期活動</a></div></div></div></div>
 <div class="rope" aria-hidden="true"></div>
 
-<div class="next sec"><div class="w"><div id="feat"><h2>下一場大事</h2><p class="big">1/30</p><h3><span class="nb">115、116 年度理事長交接</span><span class="nb">暨理監事宣誓就職典禮</span></h3><dl><dt>時間</dt><dd>2027 年 1 月 30 日（六）09:00–14:30</dd><dt>地點</dt><dd>臻愛會館小樽日本料理，高雄市橋頭區成功北路 520 號</dd></dl></div>
+<div class="next sec"><div class="w"><div id="feat"><h2>下一場活動</h2></div>
 <div><h2 style="margin-bottom:22px">近期活動</h2><ul class="ev" id="evHome"></ul><a class="more" href="#events" style="margin-top:12px">看全部活動</a></div></div></div>
 
 <style>
@@ -118,7 +118,7 @@ header.top .w{display:flex;align-items:center;gap:20px;min-height:72px}
 .list li{border-top:1px solid var(--line)}.list a{display:grid;grid-template-columns:200px minmax(0,1fr);gap:4px 32px;padding:22px 0;text-decoration:none}.list a:hover h3{color:var(--b)}.list time{color:var(--mute);font-size:.95em}.list p{margin-top:6px}@media(max-width:700px){.list a{grid-template-columns:minmax(0,1fr)}}
 </style>
 <div class="ph"><div class="w"><h1>活動消息</h1><p>課程、典禮、例會與友會聯誼，都在這裡。</p></div></div><div class="rope" aria-hidden="true"></div>
-<div class="sec"><div class="w"><h2>近期活動</h2><div class="chips" id="chips" role="group" aria-label="依類型篩選"></div><ul class="ev full" id="evAll" aria-live="polite"></ul><p style="margin-top:18px;font-size:.9em;color:var(--mute)">活動取自巨港青商 Google 行事曆，擷取日期 2026 年 12 月 30 日。正式版可自動同步。</p><a class="more" href="https://calendar.google.com/calendar/embed?src=jcitheport@gmail.com&ctz=Asia/Taipei" target="_blank" rel="noopener">開啟完整行事曆</a></div></div>
+<div class="sec"><div class="w"><h2>近期活動</h2><div class="chips" id="chips" role="group" aria-label="依類型篩選"></div><ul class="ev full" id="evAll" aria-live="polite"></ul><p id="evNote" style="margin-top:18px;font-size:.9em;color:var(--mute)"></p><a class="more" href="https://calendar.google.com/calendar/embed?src=jcitheport@gmail.com&ctz=Asia/Taipei" target="_blank" rel="noopener">開啟完整行事曆</a></div></div>
 <div class="mag sec"><div class="w"><h2 style="margin-bottom:28px">所有消息</h2><ul class="list" id="newsAll"></ul></div></div>
 </section>
 
@@ -176,31 +176,22 @@ footer{background:var(--k);color:#fff}footer .w{padding-block:48px 40px;display:
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],B='https://www.jcitheport.org.tw/',ext='target="_blank" rel="noopener"';
-const EV=[
-['2027-01-02','16:30','澎湖青商交接典禮','澎澄飯店','友會'],
-['2027-01-05','19:00','獎勵培訓課程','','課程'],
-['2027-01-07','18:30','元月份常務理事會','','會議'],
-['2027-01-09','','2027 總會長交接典禮','圓山飯店','典禮'],
-['2027-01-14','19:30','元月份理事會','','會議'],
-['2027-01-16','15:30','大崗山青商交接典禮','享溫馨囍宴會館岡山館','友會'],
-['2027-01-17','16:30','柴山青商交接典禮','高雄圓山大飯店','友會'],
-['2027-01-19','19:00','獎勵培訓課程','','課程'],
-['2027-01-29','19:30','會議規範講習會','','課程'],
-['2027-01-30','09:00','115、116 年度理事長交接暨理監事宣誓就職典禮','臻愛會館小樽日本料理','典禮'],
-['2027-02-04','18:30','二月份常務理事會','','會議'],
-['2027-02-11','19:30','二月份理事會','','會議'],
-['2027-02-13','16:00','高雄青商交接典禮','晶綺盛宴台鋁館','友會'],
-['2027-02-17','18:00','特友會第一場餐敘','福客來中餐廳','會議'],
-['2027-02-20','16:30','南星青商交接典禮','漢來大飯店','友會']];
 const n=new Date(),today=[n.getFullYear(),String(n.getMonth()+1).padStart(2,'0'),String(n.getDate()).padStart(2,'0')].join('-');
-const md=d=>{const[,m,a]=d.split('-');return +m+'/'+ +a},wd=d=>{const[y,m,a]=d.split('-');return'週'+'日一二三四五六'[new Date(y,m-1,a).getDay()]};
-const up=EV.filter(e=>e[0]>=today);
-const evt=(e,t)=>`<li><time datetime="${e[0]}">${md(e[0])}</time><div><b>${e[2]}</b><span>${[wd(e[0])+' '+(e[1]||'全天'),e[3]].filter(Boolean).join('，')}</span></div>${t?`<span class="tag">${e[4]}</span>`:''}</li>`;
-const none='<li><time>—</time><div><b>目前沒有已公布的活動</b><span>可到 Facebook 看最新消息。</span></div></li>';
-$('#evHome').innerHTML=up.filter(e=>e[4]=='課程'||e[4]=='友會'||e[4]=='典禮').filter(e=>e[0]!='2027-01-30').slice(0,5).map(e=>evt(e)).join('')||none;
-if(today>'2027-01-30')$('#feat h2').textContent='剛落幕的大事';
-let pick='全部';const chips=()=>{$('#chips').innerHTML=['全部','課程','典禮','會議','友會'].map(c=>`<button type="button" id="c-${c}" aria-pressed="${c==pick}">${c}</button>`).join('');$('#evAll').innerHTML=up.filter(e=>pick=='全部'||e[4]==pick).map(e=>evt(e,1)).join('')||none};
-$('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(b){pick=b.textContent;chips();document.getElementById('c-'+pick).focus()}});chips();
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const md=d=>{const[,m,a]=d.split('-');return +m+'/'+ +a},wk=d=>{const[y,m,a]=d.split('-');return'日一二三四五六'[new Date(y,m-1,a).getDay()]};
+const until=e=>e.endDate>e.date&&!(e.end&&e.end<='06:00')?`至 ${md(e.endDate)}`:'';
+const evt=(e,t)=>`<li><time datetime="${esc(e.date)}">${esc(md(e.date))}</time><div><b>${esc(e.title)}</b><span>${esc(['週'+wk(e.date)+' '+(e.start||'全天')+(until(e)&&' '+until(e)),e.place].filter(Boolean).join('，'))}</span></div>${t?`<span class="tag">${esc(e.type)}</span>`:''}</li>`;
+const none=(a,b)=>`<li><time>—</time><div><b>${a}</b><span>${b}</span></div></li>`;
+const events=data=>{
+const up=data.events.filter(e=>(e.endDate||e.date)>=today),empty=none('目前沒有已公布的活動','可到 Facebook 看最新消息。');
+const f=up.find(e=>e.featured)||up[0],[y,m,d]=f?f.date.split('-'):[];
+$('#feat').innerHTML=f?`<h2>${f.featured?'下一場大事':'下一場活動'}</h2><p class="big">${md(f.date)}</p><h3>${f.title.split(/(?=暨)/).map(x=>`<span class="nb">${esc(x)}</span>`).join('')}</h3><dl><dt>時間</dt><dd>${esc(`${y} 年 ${+m} 月 ${+d} 日（${wk(f.date)}）${f.start?f.start+(f.end?'–'+f.end:''):'全天'}${until(f)&&'，'+until(f)}`)}</dd>${f.place?`<dt>地點</dt><dd>${esc([f.place,f.address].filter(Boolean).join('，'))}</dd>`:''}</dl>`:'<h2>新活動籌備中</h2><h3 style="margin-top:20px">想知道下一場活動，歡迎用 LINE 跟我們聯絡。</h3>';
+$('#evHome').innerHTML=up.filter(e=>e!=f&&(data.live||e.type!='會議')).slice(0,5).map(e=>evt(e)).join('')||(f?none('目前只有這一場','新活動公布後會顯示在這裡。'):empty);
+const kinds=['全部',...['課程','典禮','會議','友會','活動'].filter(k=>up.some(e=>e.type==k))];let pick='全部';
+const chips=()=>{$('#chips').innerHTML=kinds.length<3?'':kinds.map(c=>`<button type="button" id="c-${c}" aria-pressed="${c==pick}">${c}</button>`).join('');$('#evAll').innerHTML=up.filter(e=>pick=='全部'||e.type==pick).map(e=>evt(e,1)).join('')||empty};
+$('#chips').onclick=e=>{const b=e.target.closest('button');if(b){pick=b.textContent;chips();document.getElementById('c-'+pick).focus()}};chips();
+const u=data.updated.slice(0,10).split('-');$('#evNote').textContent=`活動取自巨港青商 Google 行事曆，${data.live?'自動同步，最近更新':'擷取日期'} ${+u[0]} 年 ${+u[1]} 月 ${+u[2]} 日。`};
+fetch('events.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(events).catch(()=>{const x=none('暫時讀不到活動','請稍後重新整理，或到 Facebook 看最新消息。');$('#evHome').innerHTML=$('#evAll').innerHTML=x});
 
 const G='https://docs.google.com/presentation/d/',iss=[[7,'2026 大首巨會務合作研討會','1ok3nKWKRjMVt4d1YFE8YD_k8LPNSoMjZntE8HGtJG0g'],[6,'日本新瀉亞太大會','1lMZL19nv2OZaa38jn3wm3xByzeWx8kFMDVgwwVAMgVA'],[5,'參訪香港晉峰青商','1S3koi8h0tLO7tmcuQr1O7WFX4RNHR0uPG9SpeMVUQBI'],[4,'新春團拜','1-A7N5Nv6lAGEPz9Ax4ahQOOekptyUKKWBlXlOtFdGVg']];
 $$('[data-covers]').forEach(c=>c.innerHTML=iss.map(i=>`<a href="${G+i[2]}/present" ${ext}><img src="img/m${i[0]}.jpg" width="357" height="492" loading="lazy" alt="">2026 年 ${i[0]} 月號<span>${i[1]}</span></a>`).join(''));

@@ -1,0 +1,171 @@
+{
+ "live": false,
+ "updated": "2026-12-30T08:00+08:00",
+ "events": [
+  {
+   "date": "2027-01-02",
+   "endDate": "2027-01-02",
+   "start": "16:30",
+   "end": "",
+   "title": "澎湖青商交接典禮",
+   "place": "澎澄飯店",
+   "address": "",
+   "type": "友會",
+   "featured": false
+  },
+  {
+   "date": "2027-01-05",
+   "endDate": "2027-01-05",
+   "start": "19:00",
+   "end": "",
+   "title": "獎勵培訓課程",
+   "place": "",
+   "address": "",
+   "type": "課程",
+   "featured": false
+  },
+  {
+   "date": "2027-01-07",
+   "endDate": "2027-01-07",
+   "start": "18:30",
+   "end": "",
+   "title": "元月份常務理事會",
+   "place": "",
+   "address": "",
+   "type": "會議",
+   "featured": false
+  },
+  {
+   "date": "2027-01-09",
+   "endDate": "2027-01-09",
+   "start": "",
+   "end": "",
+   "title": "2027 總會長交接典禮",
+   "place": "圓山飯店",
+   "address": "",
+   "type": "典禮",
+   "featured": false
+  },
+  {
+   "date": "2027-01-14",
+   "endDate": "2027-01-14",
+   "start": "19:30",
+   "end": "",
+   "title": "元月份理事會",
+   "place": "",
+   "address": "",
+   "type": "會議",
+   "featured": false
+  },
+  {
+   "date": "2027-01-16",
+   "endDate": "2027-01-16",
+   "start": "15:30",
+   "end": "",
+   "title": "大崗山青商交接典禮",
+   "place": "享溫馨囍宴會館岡山館",
+   "address": "",
+   "type": "友會",
+   "featured": false
+  },
+  {
+   "date": "2027-01-17",
+   "endDate": "2027-01-17",
+   "start": "16:30",
+   "end": "",
+   "title": "柴山青商交接典禮",
+   "place": "高雄圓山大飯店",
+   "address": "",
+   "type": "友會",
+   "featured": false
+  },
+  {
+   "date": "2027-01-19",
+   "endDate": "2027-01-19",
+   "start": "19:00",
+   "end": "",
+   "title": "獎勵培訓課程",
+   "place": "",
+   "address": "",
+   "type": "課程",
+   "featured": false
+  },
+  {
+   "date": "2027-01-29",
+   "endDate": "2027-01-29",
+   "start": "19:30",
+   "end": "",
+   "title": "會議規範講習會",
+   "place": "",
+   "address": "",
+   "type": "課程",
+   "featured": false
+  },
+  {
+   "date": "2027-01-30",
+   "endDate": "2027-01-30",
+   "start": "09:00",
+   "end": "14:30",
+   "title": "115、116 年度理事長交接暨理監事宣誓就職典禮",
+   "place": "臻愛會館小樽日本料理",
+   "address": "高雄市橋頭區成功北路 520 號",
+   "type": "典禮",
+   "featured": true
+  },
+  {
+   "date": "2027-02-04",
+   "endDate": "2027-02-04",
+   "start": "18:30",
+   "end": "",
+   "title": "二月份常務理事會",
+   "place": "",
+   "address": "",
+   "type": "會議",
+   "featured": false
+  },
+  {
+   "date": "2027-02-11",
+   "endDate": "2027-02-11",
+   "start": "19:30",
+   "end": "",
+   "title": "二月份理事會",
+   "place": "",
+   "address": "",
+   "type": "會議",
+   "featured": false
+  },
+  {
+   "date": "2027-02-13",
+   "endDate": "2027-02-13",
+   "start": "16:00",
+   "end": "",
+   "title": "高雄青商交接典禮",
+   "place": "晶綺盛宴台鋁館",
+   "address": "",
+   "type": "友會",
+   "featured": false
+  },
+  {
+   "date": "2027-02-17",
+   "endDate": "2027-02-17",
+   "start": "18:00",
+   "end": "",
+   "title": "特友會第一場餐敘",
+   "place": "福客來中餐廳",
+   "address": "",
+   "type": "會議",
+   "featured": false
+  },
+  {
+   "date": "2027-02-20",
+   "endDate": "2027-02-20",
+   "start": "16:30",
+   "end": "",
+   "title": "南星青商交接典禮",
+   "place": "漢來大飯店",
+   "address": "",
+   "type": "友會",
+   "featured": false
+  }
+ ]
+}
